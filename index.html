@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>梦想改造家 · 房屋设计小游戏</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="hud">
+    <div class="brand">
+      <span class="brand-mark">🏠</span>
+      <div><h1>梦想改造家</h1><p>房屋设计小游戏</p></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="stat-label">关卡</span><strong id="stat-level">1 / 5</strong></div>
+      <div class="stat money"><span class="stat-label">累计奖金</span><strong id="stat-money">¥0</strong></div>
+      <div class="stat"><span class="stat-label">返工次数</span><strong id="stat-redos">0</strong></div>
+    </div>
+    <div class="hud-actions">
+      <button id="btn-sound" class="icon-btn" title="音效开关" aria-label="音效开关">🔊</button>
+      <button id="btn-reset" class="ghost-btn">重新开始</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel brief">
+      <div class="panel-head"><span class="chip">客户需求单</span></div>
+      <div id="client-card" class="client-card"></div>
+      <div id="requirements" class="requirements"></div>
+      <div id="reward-note" class="reward-note"></div>
+
+      <div class="palette">
+        <h3>墙面颜色</h3>
+        <div id="wall-colors" class="swatches"></div>
+        <h3>地板材质</h3>
+        <div id="floors" class="floor-list"></div>
+      </div>
+
+      <button id="btn-submit" class="primary-btn">交给客户验收 →</button>
+      <p class="hint" id="submit-hint">拖家具到房间格子、配好墙地色后提交。</p>
+    </aside>
+
+    <section class="stage">
+      <div class="stage-head">
+        <div><h2 id="room-title">房间</h2><p id="room-sub"></p></div>
+        <button id="btn-clear" class="ghost-btn small">清空房间</button>
+      </div>
+
+      <div class="room" id="room">
+        <div class="room-wall" id="room-wall">
+          <div class="window" aria-hidden="true">
+            <div class="sky"><span class="cloud c1"></span><span class="cloud c2"></span><span class="sun"></span></div>
+            <div class="cross-v"></div><div class="cross-h"></div>
+          </div>
+          <div class="wall-deco" aria-hidden="true">
+            <div class="shelf"></div><div class="pot"></div><div class="sprout"></div>
+          </div>
+          <div class="wall-label">窗边采光好 ☀️</div>
+        </div>
+        <div class="room-floor" id="room-floor">
+          <div class="zone-tag top">☀️ 靠窗一排</div>
+          <div class="grid" id="grid"></div>
+          <div class="zone-tag bottom">🚪 靠门一排</div>
+        </div>
+      </div>
+
+      <p class="stage-foot">💡 拖家具卡片到格子；也可以点选卡片再点格子；点家具右上角 × 移除，拖动能换位置。</p>
+    </section>
+
+    <aside class="panel catalog">
+      <div class="panel-head">
+        <span class="chip">家具库</span>
+        <span class="chip light" id="furniture-count">0 / 6 格</span>
+      </div>
+      <p class="catalog-tip">拖我到房间里 →</p>
+      <div id="furniture-list" class="furniture-list"></div>
+    </aside>
+  </main>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="result" class="overlay hidden" role="dialog" aria-modal="true"></div>
+
+<script src="game-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
